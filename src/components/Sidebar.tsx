@@ -77,7 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ forceExpanded = false }) => {
     sidebarCollapsed,
     toggleSidebar,
     settings,
-    updateSettings,
+    switchCashier,
     staff
   } = useApp();
 
@@ -556,8 +556,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ forceExpanded = false }) => {
                     type="button"
                     role="menuitem"
                     onClick={() => {
-                      updateSettings({ cashierName: member.name });
                       setProfileMenuOpen(false);
+                      setMobileMenuOpen(false);
+                      switchCashier({ name: member.name, role: member.role });
                     }}
                     className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-sm transition-colors cursor-pointer ${
                       isSelected

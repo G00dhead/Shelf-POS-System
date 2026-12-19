@@ -115,12 +115,6 @@ export const TopBar: React.FC = () => {
               <Store className="w-4 h-4 text-[#5A5449]" />
               <span className="truncate max-w-[140px] font-medium">{settings.storeName}</span>
             </div>
-
-            <ChevronRight className="w-4 h-4 text-[#B8B09E] hidden 2xl:inline shrink-0" />
-
-            <h1 className="text-[18px] font-bold text-[#111110] tracking-tight whitespace-nowrap">
-              {formatScreenTitle(currentScreen)}
-            </h1>
           </div>
         </div>
 

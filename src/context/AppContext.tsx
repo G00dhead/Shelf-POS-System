@@ -97,6 +97,8 @@ interface AppContextType {
   toggleStaffActive: (id: string) => void;
   settings: StoreSettings;
   updateSettings: (updates: Partial<StoreSettings>) => void;
+  cashierSwitch: { name: string; role: string; phase: 'switching' | 'done' } | null;
+  switchCashier: (member: { name: string; role: string }) => void;
   drawerAmount: number;
 
   // Modals & Drawers
@@ -175,6 +177,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [cartCollapsed, setCartCollapsed] = useState<boolean>(false);
   const [storeMode, setStoreMode] = useState<boolean>(false);
   const [isManualPaymentOpen, setIsManualPaymentOpen] = useState<boolean>(false);
+  const [cashierSwitch, setCashierSwitch] = useState<{
+    name: string;
+    role: string;
+    phase: 'switching' | 'done';
+  } | null>(null);
+  const switchTimersRef = React.useRef<Array<ReturnType<typeof setTimeout>>>([]);
 
   const toggleSidebar = () => setSidebarCollapsed(prev => !prev);
   const toggleCart = () => setCartCollapsed(prev => !prev);
@@ -608,6 +616,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setSettings(prev => ({ ...prev, ...updates }));
   };
 
+  // Animated cashier switch
+  const switchCashier = (member: { name: string; role: string }) => {
+    if (member.name === settings.cashierName) return;
+
+    switchTimersRef.current.forEach(clearTimeout);
+    switchTimersRef.current = [];
+
+    setCashierSwitch({ name: member.name, role: member.role, phase: 'switching' });
+
+    const doneTimer = setTimeout(() => {
+      setSettings(prev => ({ ...prev, cashierName: member.name }));
+      setCashierSwitch({ name: member.name, role: member.role, phase: 'done' });
+    }, 600);
+
+    const clearTimer = setTimeout(() => {
+      setCashierSwitch(null);
+    }, 1250);
+
+    switchTimersRef.current = [doneTimer, clearTimer];
+  };
+
+  useEffect(() => {
+    return () => {
+      switchTimersRef.current.forEach(clearTimeout);
+    };
+  }, []);
+
   // Background check core evaluation function
   const evaluateCatalogStock = useCallback((currentProducts: Product[]) => {
     const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -728,6 +763,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleStaffActive,
         settings,
         updateSettings,
+        cashierSwitch,
+        switchCashier,
         drawerAmount,
         lastOrderReceipt,
         setLastOrderReceipt,

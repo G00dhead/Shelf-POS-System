@@ -8,6 +8,7 @@ import { EndShiftModal } from './components/EndShiftModal';
 import { MobileCartDrawer } from './components/MobileCartDrawer';
 import { ManualPaymentModal } from './components/ManualPaymentModal';
 import { StoreModeView } from './components/StoreModeView';
+import { CashierSwitchOverlay } from './components/CashierSwitchOverlay';
 
 // Screens
 import { PosScreen } from './screens/PosScreen';
@@ -129,6 +130,9 @@ const MainAppLayout: React.FC = () => {
           onClose={() => setSelectedOrderForModal(null)}
         />
       )}
+
+      {/* Animated Cashier Switch Transition Overlay */}
+      <CashierSwitchOverlay />
     </div>
   );
 };

@@ -13,7 +13,7 @@ import {
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PaymentMethod } from '../types';
-import { formatMoney } from '../utils/format';
+import { formatCompactMoney, formatMoney } from '../utils/format';
 import { playCashDrawerChime, playScanErrorBeep } from '../utils/audio';
 import { DEFAULT_PRODUCT_IMAGE } from '../mockData';
 
@@ -53,7 +53,7 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
     return (
       <div
         id="cart-panel"
-        className="w-[68px] h-full bg-[#F5F1E8] border-l border-[#DFD9CC] flex flex-col items-center justify-between py-4 px-2 shrink-0 select-none transition-[width] duration-200 ease-in-out"
+        className="w-[76px] h-full bg-[#F5F1E8] border-l border-[#DFD9CC] flex flex-col items-center justify-between py-4 px-1.5 shrink-0 select-none transition-[width] duration-200 ease-in-out"
       >
         <div className="flex flex-col items-center gap-3">
           <button
@@ -91,11 +91,11 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
             title={`Total: ${formatMoney(total, settings.currency)}`}
             aria-label="Expand cart to charge order"
           >
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#5A5449]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#5A5449] leading-none">
               Total
             </span>
-            <span className="text-[11px] font-bold font-mono tabular-nums truncate max-w-full">
-              {formatMoney(total, settings.currency)}
+            <span className="text-[12px] font-bold tabular-nums tracking-tight whitespace-nowrap leading-tight mt-0.5">
+              {formatCompactMoney(total, settings.currency)}
             </span>
           </button>
         )}

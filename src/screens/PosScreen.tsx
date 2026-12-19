@@ -255,7 +255,7 @@ export const PosScreen: React.FC = () => {
             placeholder="Search products by name, SKU, or scan barcode..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-10 py-2 text-xs bg-white text-zinc-900 placeholder:text-zinc-400 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#16A34A] focus:ring-1 focus:ring-[#16A34A] shadow-2xs transition-all"
+            className="w-full pl-10 pr-10 py-2.5 text-sm bg-white text-zinc-900 placeholder:text-zinc-500 rounded-lg border border-zinc-300 focus:outline-none focus:border-[#111110] focus:ring-1 focus:ring-[#111110] shadow-2xs transition-all"
           />
           {searchTerm && (
             <button
@@ -274,10 +274,10 @@ export const PosScreen: React.FC = () => {
           type="button"
           id="pos-keypad-pay-btn"
           onClick={() => setIsManualPaymentOpen(true)}
-          className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0"
+          className="px-3.5 py-2.5 bg-[#111110] hover:bg-[#2A2722] text-[#F5F1E8] text-sm font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0 whitespace-nowrap"
           title="Open manual payment keypad with big numbers"
         >
-          <Calculator className="w-4 h-4 text-[#16A34A]" />
+          <Calculator className="w-4 h-4 text-[#F5F1E8]" />
           <span className="hidden md:inline">Keypad Pay</span>
         </button>
 
@@ -286,10 +286,10 @@ export const PosScreen: React.FC = () => {
           type="button"
           id="pos-quick-sale-btn"
           onClick={() => setIsQuickSaleOpen(true)}
-          className="px-3.5 py-2 bg-[#16A34A]/10 hover:bg-[#16A34A]/15 text-[#16A34A] border border-[#16A34A]/30 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0"
+          className="px-3.5 py-2.5 bg-[#F5F1E8] hover:bg-[#EAE3D5] text-[#111110] border border-[#111110]/25 text-sm font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs shrink-0 whitespace-nowrap"
           title="Add an ad-hoc or unlisted item"
         >
-          <PackagePlus className="w-4 h-4 text-[#16A34A]" />
+          <PackagePlus className="w-4 h-4 text-[#111110]" />
           <span>Quick Sale</span>
         </button>
 
@@ -298,10 +298,10 @@ export const PosScreen: React.FC = () => {
           type="button"
           id="pos-scan-camera-btn"
           onClick={() => setIsCameraModalOpen(true)}
-          className="px-3.5 py-2 bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-2 shadow-2xs shrink-0"
+          className="px-3.5 py-2.5 bg-[#FCFBF7] hover:bg-[#F5F1E8] text-[#111110] border border-[#DFD9CC] text-sm font-semibold rounded-lg transition-colors cursor-pointer flex items-center gap-2 shadow-2xs shrink-0 whitespace-nowrap"
           title="Open camera barcode scanner"
         >
-          <Camera className="w-4 h-4 text-[#16A34A]" />
+          <Camera className="w-4 h-4 text-[#111110]" />
           <span className="hidden sm:inline">Scan Camera</span>
         </button>
       </div>
@@ -315,10 +315,10 @@ export const PosScreen: React.FC = () => {
               key={cat}
               id={`category-filter-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                 isSelected
-                  ? 'bg-[#16A34A] text-white shadow-xs font-semibold'
-                  : 'bg-zinc-50 text-zinc-600 border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100/80'
+                  ? 'bg-[#111110] text-[#F5F1E8] shadow-xs font-semibold'
+                  : 'bg-[#F5F1E8] text-[#2C2923] border border-[#DFD9CC] hover:border-[#111110] hover:bg-[#EAE3D5]'
               }`}
             >
               {cat}
@@ -339,7 +339,7 @@ export const PosScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="mt-3 px-3 py-1.5 text-xs font-semibold text-[#16A34A] bg-[#16A34A]/10 rounded-lg hover:bg-[#16A34A]/20 transition-colors cursor-pointer"
+                className="mt-3 px-3 py-1.5 text-xs font-semibold text-[#F5F1E8] bg-[#111110] rounded-lg hover:bg-[#2A2722] transition-colors cursor-pointer"
               >
                 Clear Search Filter
               </button>
@@ -355,8 +355,8 @@ export const PosScreen: React.FC = () => {
                 <div
                   key={product.id}
                   id={`product-card-${product.id}`}
-                  className={`group relative bg-white border rounded-xl p-3 flex flex-col justify-between transition-all select-none hover:border-[#16A34A]/50 hover:shadow-xs ${
-                    cartItem ? 'border-[#16A34A]/50 ring-1 ring-[#16A34A]/30' : 'border-zinc-200'
+                  className={`group relative bg-white border rounded-xl p-3 flex flex-col justify-between transition-all select-none hover:border-[#111110] hover:shadow-xs ${
+                    cartItem ? 'border-[#111110] ring-1 ring-[#111110]' : 'border-zinc-200'
                   }`}
                 >
                   {/* Square Image container with rounded corners */}
@@ -376,30 +376,30 @@ export const PosScreen: React.FC = () => {
 
                     {/* Low stock badge */}
                     {product.stock <= 15 && (
-                      <span className="absolute top-2 left-2 bg-amber-500/90 text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow-xs">
+                      <span className="absolute top-2 left-2 bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow-xs">
                         {product.stock} left
                       </span>
                     )}
 
                     {/* In-cart count pill */}
                     {cartItem && (
-                      <span className="absolute top-2 right-2 bg-[#16A34A] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-0.5">
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      <span className="absolute top-2 right-2 bg-[#111110] text-[#F5F1E8] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                        <Check className="w-3 h-3 stroke-[3]" />
                         <span>{cartItem.quantity}</span>
                       </span>
                     )}
 
                     {/* Unit badge */}
                     {product.unit && (
-                      <span className="absolute bottom-2 left-2 bg-zinc-900/80 backdrop-blur-xs text-white text-[9px] font-medium px-1.5 py-0.5 rounded">
+                      <span className="absolute bottom-2 left-2 bg-[#111110]/85 backdrop-blur-xs text-[#F5F1E8] text-xs font-medium px-2 py-0.5 rounded">
                         {product.unit}
                       </span>
                     )}
 
                     {/* Quick add feedback animation overlay */}
                     {isJustAdded && (
-                      <div className="absolute inset-0 bg-[#16A34A]/25 backdrop-blur-[1px] flex items-center justify-center animate-in fade-in zoom-in-75 duration-100">
-                        <div className="bg-white text-[#16A34A] p-2 rounded-full shadow-md font-bold">
+                      <div className="absolute inset-0 bg-[#111110]/20 backdrop-blur-[1px] flex items-center justify-center animate-in fade-in zoom-in-75 duration-100">
+                        <div className="bg-[#FCFBF7] text-[#111110] p-2 rounded-full shadow-md font-bold">
                           <Plus className="w-5 h-5 stroke-[3]" />
                         </div>
                       </div>
@@ -412,17 +412,17 @@ export const PosScreen: React.FC = () => {
                       onClick={() => handleProductClick(product)}
                       className="cursor-pointer"
                     >
-                      <h3 className="text-xs font-bold text-zinc-900 group-hover:text-[#16A34A] transition-colors line-clamp-1 leading-tight">
+                      <h3 className="text-[15px] font-bold text-zinc-900 group-hover:text-[#111110] transition-colors line-clamp-1 leading-snug">
                         {product.name}
                       </h3>
-                      <p className="text-[10px] text-zinc-400 truncate">
+                      <p className="text-xs text-zinc-500 truncate">
                         {product.category}
                       </p>
                     </div>
 
                     {/* Price and Barcode Tag preview action */}
-                    <div className="flex items-center justify-between pt-1 border-t border-zinc-100">
-                      <span className="text-xs font-bold text-zinc-900 font-mono">
+                    <div className="flex items-center justify-between pt-1.5 border-t border-zinc-100">
+                      <span className="text-base font-bold text-zinc-900 font-mono tabular-nums">
                         {formatMoney(product.price, settings.currency)}
                       </span>
 
@@ -433,7 +433,7 @@ export const PosScreen: React.FC = () => {
                             e.stopPropagation();
                             setActiveBarcodeTagProduct(product);
                           }}
-                          className="p-1 text-zinc-400 hover:text-[#16A34A] hover:bg-[#16A34A]/10 rounded transition-colors"
+                          className="p-1 text-zinc-400 hover:text-[#111110] hover:bg-[#F5F1E8] rounded transition-colors"
                           title={`View & Print Barcode Label for ${product.name}`}
                           aria-label="View barcode"
                         >
@@ -442,7 +442,7 @@ export const PosScreen: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleProductClick(product)}
-                          className="p-1 text-zinc-500 hover:text-white hover:bg-[#16A34A] rounded transition-colors"
+                          className="p-1 text-[#111110] hover:text-[#F5F1E8] hover:bg-[#111110] rounded transition-colors"
                           title="Add to register"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -463,7 +463,7 @@ export const PosScreen: React.FC = () => {
           <button
             id="mobile-view-cart-bar-btn"
             onClick={() => setMobileCartOpen(true)}
-            className="w-full py-3 px-4 rounded-xl bg-[#16A34A] text-white text-sm font-semibold flex items-center justify-between shadow-md active:scale-[0.99] transition-transform cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl bg-[#111110] text-[#F5F1E8] text-sm font-semibold flex items-center justify-between shadow-md active:scale-[0.99] transition-transform cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <span className="bg-white/20 p-1 rounded-lg">

@@ -7,6 +7,7 @@ import { ReceiptModal } from './components/ReceiptModal';
 import { EndShiftModal } from './components/EndShiftModal';
 import { MobileCartDrawer } from './components/MobileCartDrawer';
 import { ManualPaymentModal } from './components/ManualPaymentModal';
+import { StoreModeView } from './components/StoreModeView';
 
 // Screens
 import { PosScreen } from './screens/PosScreen';
@@ -27,6 +28,7 @@ import { AlertsScreen } from './screens/AlertsScreen';
 const MainAppLayout: React.FC = () => {
   const {
     currentScreen,
+    storeMode,
     mobileMenuOpen,
     setMobileMenuOpen,
     lastOrderReceipt,
@@ -84,7 +86,7 @@ const MainAppLayout: React.FC = () => {
             className="fixed inset-0 bg-zinc-900/50 backdrop-blur-xs transition-opacity"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-10 w-[260px] h-full bg-white shadow-2xl animate-in slide-in-from-left duration-200">
+          <div className="relative z-10 w-[288px] h-full bg-[#F5F1E8] shadow-2xl animate-in slide-in-from-left duration-200">
             <Sidebar forceExpanded />
           </div>
         </div>
@@ -104,6 +106,9 @@ const MainAppLayout: React.FC = () => {
           <CartPanel />
         </div>
       )}
+
+      {/* Fullscreen POS Terminal Store Mode */}
+      {storeMode && <StoreModeView />}
 
       {/* Modals & Mobile Sheets */}
       <EndShiftModal />

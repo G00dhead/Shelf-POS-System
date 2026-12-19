@@ -265,7 +265,7 @@ export const ReceiptModal: React.FC<{ order: Order; onClose: () => void }> = ({
 
           <button
             onClick={onClose}
-            className="flex items-center justify-center gap-1.5 py-2 px-2 text-xs font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-sm"
+            className="flex items-center justify-center gap-1.5 py-2 px-2 text-xs font-semibold text-[#F5F1E8] bg-[#111110] hover:bg-[#2A2722] rounded-xl transition-colors cursor-pointer shadow-sm"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>New Sale</span>

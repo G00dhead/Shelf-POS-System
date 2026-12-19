@@ -111,6 +111,13 @@ interface AppContextType {
   sidebarCollapsed: boolean;
   setSidebarCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
   toggleSidebar: () => void;
+  cartCollapsed: boolean;
+  setCartCollapsed: React.Dispatch<React.SetStateAction<boolean>>;
+  toggleCart: () => void;
+  storeMode: boolean;
+  setStoreMode: (enabled: boolean) => void;
+  toggleStoreMode: () => void;
+  parkCurrentCart: () => Order | null;
   isManualPaymentOpen: boolean;
   setIsManualPaymentOpen: (open: boolean) => void;
   processManualPayment: (data: {
@@ -165,9 +172,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [mobileCartOpen, setMobileCartOpen] = useState<boolean>(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
+  const [cartCollapsed, setCartCollapsed] = useState<boolean>(false);
+  const [storeMode, setStoreMode] = useState<boolean>(false);
   const [isManualPaymentOpen, setIsManualPaymentOpen] = useState<boolean>(false);
 
   const toggleSidebar = () => setSidebarCollapsed(prev => !prev);
+  const toggleCart = () => setCartCollapsed(prev => !prev);
+  const toggleStoreMode = () => setStoreMode(prev => !prev);
 
   // Calculations
   const subtotal = useMemo(() => {
@@ -220,6 +231,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const resetCart = () => {
     setCart([]);
     setDiscountAmount(0);
+  };
+
+  // Park current live cart as a held ticket in the order queue
+  const parkCurrentCart = (): Order | null => {
+    if (cart.length === 0) return null;
+
+    const heldOrderNumber = `#${1049 + orders.length}`;
+    const heldOrder: Order = {
+      id: `ord-held-${Date.now()}`,
+      orderNumber: heldOrderNumber,
+      items: cart.map(item => ({
+        productId: item.product.id,
+        productName: item.product.name,
+        unitPrice: item.product.price,
+        quantity: item.quantity,
+        lineTotal: item.product.price * item.quantity,
+        image: item.product.image
+      })),
+      subtotal,
+      tax,
+      taxRate: settings.defaultTaxRate,
+      discount: discountAmount,
+      total,
+      paymentMethod,
+      status: 'held',
+      cashier: settings.cashierName,
+      timestamp: 'Held just now',
+      customerName: 'Walk-in Shopper',
+      notes: 'Parked from POS Terminal'
+    };
+
+    setOrders(prev => [heldOrder, ...prev]);
+    resetCart();
+    setMobileCartOpen(false);
+    return heldOrder;
   };
 
   // Charge transaction
@@ -694,6 +740,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sidebarCollapsed,
         setSidebarCollapsed,
         toggleSidebar,
+        cartCollapsed,
+        setCartCollapsed,
+        toggleCart,
+        storeMode,
+        setStoreMode,
+        toggleStoreMode,
+        parkCurrentCart,
         isManualPaymentOpen,
         setIsManualPaymentOpen,
         processManualPayment,

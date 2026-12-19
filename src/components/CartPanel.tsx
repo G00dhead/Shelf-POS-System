@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Calculator
 } from './icons';
+import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { PaymentMethod } from '../types';
 import { formatMoney } from '../utils/format';
@@ -31,8 +32,13 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
     chargeCurrentOrder,
     settings,
     setMobileCartOpen,
-    setIsManualPaymentOpen
+    setIsManualPaymentOpen,
+    cartCollapsed,
+    toggleCart
   } = useApp();
+
+  const itemCount = cart.reduce((s, i) => s + i.quantity, 0);
+  const isCollapsed = cartCollapsed && !isMobile;
 
   const handleCharge = () => {
     if (cart.length === 0) return;
@@ -43,35 +49,103 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
     }
   };
 
+  if (isCollapsed) {
+    return (
+      <div
+        id="cart-panel"
+        className="w-[68px] h-full bg-[#F5F1E8] border-l border-[#DFD9CC] flex flex-col items-center justify-between py-4 px-2 shrink-0 select-none transition-[width] duration-200 ease-in-out"
+      >
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            id="cart-expand-btn"
+            onClick={toggleCart}
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-[#5A5449] hover:text-[#111110] hover:bg-[#EAE3D5] transition-colors cursor-pointer"
+            title="Show cart"
+            aria-label="Show cart"
+          >
+            <PanelRightOpen className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleCart}
+            className="relative w-11 h-11 rounded-xl bg-[#111110] text-[#F5F1E8] hover:bg-[#2A2722] flex items-center justify-center transition-colors cursor-pointer"
+            title={`Show cart (${itemCount} ${itemCount === 1 ? 'item' : 'items'} · ${formatMoney(total, settings.currency)})`}
+            aria-label={`Show cart with ${itemCount} items`}
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {itemCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-[#FCFBF7] text-[#111110] border border-[#111110] text-[11px] font-bold tabular-nums flex items-center justify-center">
+                {itemCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+        {cart.length > 0 && (
+          <button
+            type="button"
+            onClick={toggleCart}
+            className="w-full py-2 px-1 rounded-xl bg-[#FCFBF7] border border-[#DFD9CC] hover:border-[#111110] flex flex-col items-center gap-0.5 text-[#111110] transition-colors cursor-pointer"
+            title={`Total: ${formatMoney(total, settings.currency)}`}
+            aria-label="Expand cart to charge order"
+          >
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#5A5449]">
+              Total
+            </span>
+            <span className="text-[11px] font-bold font-mono tabular-nums truncate max-w-full">
+              {formatMoney(total, settings.currency)}
+            </span>
+          </button>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       id="cart-panel"
-      className={`bg-white flex flex-col justify-between h-full ${
+      className={`bg-white flex flex-col justify-between h-full transition-[width] duration-200 ease-in-out ${
         isMobile ? 'w-full' : 'w-[300px] xl:w-[320px] border-l border-zinc-200 shrink-0'
       }`}
     >
       {/* Header */}
-      <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
-        <div>
-          <h2 className="text-sm font-semibold text-zinc-900 tracking-tight">
+      <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-base font-bold text-zinc-900 tracking-tight truncate">
             Register Cart
           </h2>
-          <p className="text-[11px] text-zinc-400">
-            {cart.reduce((s, i) => s + i.quantity, 0)}{' '}
-            {cart.reduce((s, i) => s + i.quantity, 0) === 1 ? 'item' : 'items'} in current ticket
+          <p className="text-sm text-zinc-500">
+            {itemCount}{' '}
+            {itemCount === 1 ? 'item' : 'items'} in current ticket
           </p>
         </div>
-        {cart.length > 0 && (
-          <button
-            id="reset-order-btn"
-            onClick={resetCart}
-            className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-red-600 transition-colors font-medium px-2 py-1 rounded hover:bg-red-50 cursor-pointer"
-            title="Clear all items in cart"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset</span>
-          </button>
-        )}
+        <div className="flex items-center gap-1 shrink-0">
+          {cart.length > 0 && (
+            <button
+              id="reset-order-btn"
+              onClick={resetCart}
+              className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-red-600 transition-colors font-medium px-2 py-1.5 rounded-lg hover:bg-red-50 cursor-pointer"
+              title="Clear all items in cart"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+          )}
+          {!isMobile && (
+            <button
+              type="button"
+              id="cart-collapse-btn"
+              onClick={toggleCart}
+              className="hidden lg:flex p-2 rounded-xl text-[#5A5449] hover:text-[#111110] hover:bg-[#EAE3D5] transition-colors cursor-pointer"
+              title="Hide cart"
+              aria-label="Hide cart"
+            >
+              <PanelRightClose className="w-5 h-5" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Cart Items List */}
@@ -109,7 +183,7 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
                 {/* Details */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-1">
-                    <h4 className="text-xs font-semibold text-zinc-900 truncate leading-tight">
+                    <h4 className="text-sm font-semibold text-zinc-900 truncate leading-tight">
                       {item.product.name}
                     </h4>
                     {/* Delete button (red trash) */}
@@ -120,11 +194,11 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
                       title="Remove item"
                       aria-label="Remove item"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-zinc-500 font-mono mt-0.5">
+                  <p className="text-[13px] text-zinc-500 font-mono mt-0.5">
                     {formatMoney(item.product.price, settings.currency)}
                   </p>
 
@@ -134,30 +208,29 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
                       <button
                         id={`decrement-qty-${item.product.id}`}
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                        className="w-6 h-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 rounded-l transition-colors cursor-pointer"
+                        className="w-7 h-7 flex items-center justify-center text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-l transition-colors cursor-pointer"
                         aria-label="Decrease quantity"
                       >
-                        <Minus className="w-3 h-3" />
+                        <Minus className="w-3.5 h-3.5" />
                       </button>
                       <span
                         id={`qty-${item.product.id}`}
-                        className="w-7 text-center text-xs font-semibold text-zinc-800 font-mono"
+                        className="w-8 text-center text-sm font-semibold text-zinc-900 font-mono"
                       >
                         {item.quantity}
                       </span>
                       <button
                         id={`increment-qty-${item.product.id}`}
                         onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                        className="w-6 h-6 flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 rounded-r transition-colors cursor-pointer"
+                        className="w-7 h-7 flex items-center justify-center text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-r transition-colors cursor-pointer"
                         aria-label="Increase quantity"
                       >
-                        <Plus className="w-3 h-3" />
+                        <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="text-xs font-medium text-zinc-700">
-                      <span className="text-[11px] text-zinc-400 font-normal">Total: </span>
-                      <span className="font-semibold text-zinc-900 font-mono">
+                    <div className="text-sm font-medium text-zinc-700">
+                      <span className="font-bold text-zinc-900 font-mono tabular-nums">
                         {formatMoney(lineTotal, settings.currency)}
                       </span>
                     </div>
@@ -172,25 +245,25 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
       {/* Cart Footer */}
       <div className="p-5 border-t border-zinc-200/90 bg-white space-y-4 shrink-0">
         {/* Subtotal, Tax, Discount, Total */}
-        <div className="space-y-1.5 text-xs">
-          <div className="flex justify-between text-zinc-500">
+        <div className="space-y-1.5 text-sm">
+          <div className="flex justify-between text-zinc-600">
             <span>Subtotal</span>
-            <span className="font-mono text-zinc-700 font-medium">
+            <span className="font-mono text-zinc-800 font-medium tabular-nums">
               {formatMoney(subtotal, settings.currency)}
             </span>
           </div>
 
-          <div className="flex justify-between text-zinc-500">
+          <div className="flex justify-between text-zinc-600">
             <span>VAT ({settings.defaultTaxRate}%)</span>
-            <span className="font-mono text-zinc-700 font-medium">
+            <span className="font-mono text-zinc-800 font-medium tabular-nums">
               {formatMoney(tax, settings.currency)}
             </span>
           </div>
 
           {discountAmount > 0 && (
-            <div className="flex justify-between text-zinc-500">
+            <div className="flex justify-between text-zinc-600">
               <span>Discount</span>
-              <span className="font-mono text-emerald-600 font-medium">
+              <span className="font-mono text-emerald-700 font-medium tabular-nums">
                 -{formatMoney(discountAmount, settings.currency)}
               </span>
             </div>
@@ -201,10 +274,10 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
 
           {/* Bold Total */}
           <div className="flex justify-between items-baseline pt-1">
-            <span className="text-sm font-bold text-zinc-900">Total</span>
+            <span className="text-base font-bold text-zinc-900">Total</span>
             <span
               id="cart-total-display"
-              className="text-base font-bold text-zinc-900 font-mono"
+              className="text-xl font-bold text-zinc-900 font-mono tabular-nums"
             >
               {formatMoney(total, settings.currency)}
             </span>
@@ -213,15 +286,15 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
 
         {/* Payment Method Selector */}
         <div>
-          <div className="text-[11px] font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <div className="text-xs font-semibold text-zinc-500 mb-1.5 uppercase tracking-wider">
             Payment Method
           </div>
           <div className="grid grid-cols-3 gap-2">
             {(
               [
-                { id: 'card', label: 'Card / POS', icon: CreditCard },
-                { id: 'cash', label: 'Cash', icon: Banknote },
-                { id: 'split', label: 'Split', icon: Split }
+                { id: 'card', label: 'Card', title: 'Card / POS Terminal', icon: CreditCard },
+                { id: 'cash', label: 'Cash', title: 'Cash', icon: Banknote },
+                { id: 'split', label: 'Split', title: 'Split Payment', icon: Split }
               ] as const
             ).map((pm) => {
               const Icon = pm.icon;
@@ -231,15 +304,16 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
                   key={pm.id}
                   id={`payment-method-${pm.id}`}
                   type="button"
+                  title={pm.title}
                   onClick={() => setPaymentMethod(pm.id as PaymentMethod)}
-                  className={`py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+                  className={`min-w-0 py-2 px-1.5 rounded-lg text-[13px] font-medium flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#16A34A] bg-[#16A34A]/5 text-[#16A34A] font-semibold ring-1 ring-[#16A34A]/30'
-                      : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50'
+                      ? 'border-[#111110] bg-[#111110] text-[#F5F1E8] font-semibold'
+                      : 'border-[#DFD9CC] bg-[#FCFBF7] text-[#2C2923] hover:border-[#111110] hover:bg-[#F5F1E8]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{pm.label}</span>
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{pm.label}</span>
                 </button>
               );
             })}
@@ -252,11 +326,11 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
             id="open-manual-payment-keypad-btn"
             type="button"
             onClick={() => setIsManualPaymentOpen(true)}
-            className="w-full py-2 px-3 rounded-xl text-xs font-semibold text-zinc-700 hover:text-[#16A34A] bg-zinc-50 hover:bg-[#16A34A]/5 border border-zinc-200 hover:border-[#16A34A]/30 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+            className="w-full py-2.5 px-3 rounded-xl text-sm font-semibold text-[#111110] bg-[#F5F1E8] hover:bg-[#EAE3D5] border border-[#DFD9CC] hover:border-[#111110] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
             title="Open big numbers keypad to tender cash or enter manual payment"
           >
-            <Calculator className="w-3.5 h-3.5 text-[#16A34A]" />
-            <span>Manual Payment (Big Numbers Keypad)</span>
+            <Calculator className="w-4 h-4 text-[#111110]" />
+            <span>Manual Payment Keypad</span>
           </button>
 
           {/* Charge Primary Button */}
@@ -265,15 +339,15 @@ export const CartPanel: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }
             type="button"
             disabled={cart.length === 0}
             onClick={handleCharge}
-            className={`w-full py-3 px-4 rounded-xl text-sm font-semibold text-white tracking-wide transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer ${
+            className={`w-full py-3.5 px-4 rounded-xl text-base font-bold tracking-wide transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer ${
               cart.length > 0
-                ? 'bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99]'
-                : 'bg-zinc-300 cursor-not-allowed opacity-60'
+                ? 'bg-[#111110] hover:bg-[#2A2722] text-[#F5F1E8] active:scale-[0.99]'
+                : 'bg-[#CFC8B9] text-[#6E685D] cursor-not-allowed'
             }`}
           >
             <CreditCard className="w-4 h-4 shrink-0" />
             <span>Charge Order</span>
-            <span className="font-mono font-bold">{formatMoney(total, settings.currency)}</span>
+            <span className="font-mono font-bold tabular-nums">{formatMoney(total, settings.currency)}</span>
           </button>
         </div>
       </div>

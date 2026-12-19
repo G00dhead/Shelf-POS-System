@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { DollarSign, TrendingUp, BarChart3, CreditCard, Banknote, Calendar } from '../components/icons';
 import { useApp } from '../context/AppContext';
+import { formatMoney } from '../utils/format';
 import { DEFAULT_PRODUCT_IMAGE } from '../mockData';
 
 export const RevenueDeskScreen: React.FC = () => {
-  const { orders, products } = useApp();
+  const { orders, products, settings } = useApp();
   const [period, setPeriod] = useState<'daily' | 'weekly' | 'monthly'>('weekly');
 
   const completedOrders = orders.filter((o) => o.status === 'completed');
@@ -90,7 +91,7 @@ export const RevenueDeskScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Net Revenue</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${metrics.revenue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {formatMoney(metrics.revenue, settings.currency)}
             </span>
             <span className="text-[11px] font-semibold text-emerald-600">{metrics.growth}</span>
           </div>
@@ -112,7 +113,7 @@ export const RevenueDeskScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Average Order Value</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${metrics.avg.toFixed(2)}
+              {formatMoney(metrics.avg, settings.currency)}
             </span>
             <span className="text-[11px] font-semibold text-emerald-600">+8.5%</span>
           </div>
@@ -125,10 +126,10 @@ export const RevenueDeskScreen: React.FC = () => {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-zinc-900">Sales Volume Distribution</h3>
-            <p className="text-xs text-zinc-400">Period revenue volume bars (${period})</p>
+            <p className="text-xs text-zinc-400">Period revenue volume bars ({period})</p>
           </div>
           <div className="text-xs font-medium text-zinc-500 font-mono">
-            Peak: ${maxBarValue.toLocaleString()}
+            Peak: {formatMoney(maxBarValue, settings.currency)}
           </div>
         </div>
 
@@ -139,7 +140,7 @@ export const RevenueDeskScreen: React.FC = () => {
             return (
               <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
                 <div className="text-[10px] font-mono text-zinc-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                  ${bar.value.toLocaleString()}
+                  {formatMoney(bar.value, settings.currency)}
                 </div>
                 <div className="w-full max-w-[48px] bg-zinc-100 rounded-t-lg overflow-hidden flex items-end h-32">
                   <div
@@ -200,7 +201,7 @@ export const RevenueDeskScreen: React.FC = () => {
                     {item.unitsSold} units
                   </td>
                   <td className="py-3 px-3 font-mono font-bold text-zinc-900">
-                    ${item.revenue.toFixed(2)}
+                    {formatMoney(item.revenue, settings.currency)}
                   </td>
                   <td className="py-3 px-3 text-right">
                     <span className="px-2 py-0.5 rounded-full bg-[#111110]/10 text-[#111110] font-bold text-[10px]">

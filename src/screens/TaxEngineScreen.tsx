@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Receipt, Percent, Check, ShieldCheck, Landmark } from '../components/icons';
 import { useApp } from '../context/AppContext';
+import { formatMoney } from '../utils/format';
 
 export const TaxEngineScreen: React.FC = () => {
-  const { taxSettings, updateTaxRate, taxLogs } = useApp();
+  const { taxSettings, updateTaxRate, taxLogs, settings } = useApp();
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
 
   const totalCollected = taxLogs.reduce((sum, log) => sum + log.taxCollected, 0);
@@ -38,7 +39,7 @@ export const TaxEngineScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Tax Remitted</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${totalCollected.toFixed(2)}
+              {formatMoney(totalCollected, settings.currency)}
             </span>
             <span className="text-[11px] font-semibold text-zinc-500">Live Period</span>
           </div>
@@ -49,7 +50,7 @@ export const TaxEngineScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Taxable Sales Base</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${totalTaxable.toFixed(2)}
+              {formatMoney(totalTaxable, settings.currency)}
             </span>
             <span className="text-[11px] font-medium text-emerald-600">Reconciled</span>
           </div>
@@ -137,10 +138,10 @@ export const TaxEngineScreen: React.FC = () => {
                   <td className="py-3 px-3 font-medium text-zinc-800">{log.date}</td>
                   <td className="py-3 px-3 text-zinc-600">{log.category}</td>
                   <td className="py-3 px-3 font-mono text-zinc-800">
-                    ${log.taxableSales.toFixed(2)}
+                    {formatMoney(log.taxableSales, settings.currency)}
                   </td>
                   <td className="py-3 px-3 font-mono font-bold text-emerald-700 text-right">
-                    ${log.taxCollected.toFixed(2)}
+                    {formatMoney(log.taxCollected, settings.currency)}
                   </td>
                 </tr>
               ))}

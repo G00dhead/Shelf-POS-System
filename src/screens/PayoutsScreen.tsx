@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { CreditCard, Download, ArrowUpRight, CheckCircle2, Clock, Landmark } from '../components/icons';
 import { useApp } from '../context/AppContext';
+import { formatMoney } from '../utils/format';
 import { ToastStack, useToastStack } from '../components/ToastStack';
 
 export const PayoutsScreen: React.FC = () => {
-  const { payouts } = useApp();
+  const { payouts, settings } = useApp();
   const { toasts, pushToast, dismissToast } = useToastStack({ duration: 3000, maxToasts: 5 });
 
   const totalPaidOut = payouts
@@ -63,7 +64,7 @@ export const PayoutsScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Total Settled (Month)</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${totalPaidOut.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {formatMoney(totalPaidOut, settings.currency)}
             </span>
             <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-0.5">
               <ArrowUpRight className="w-3 h-3" /> Auto-daily
@@ -76,7 +77,7 @@ export const PayoutsScreen: React.FC = () => {
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">Next Scheduled Payout</span>
           <div className="flex items-baseline justify-between">
             <span className="text-2xl font-bold font-mono text-zinc-900">
-              ${pendingPayout ? pendingPayout.amount.toFixed(2) : '1,948.80'}
+              {formatMoney(pendingPayout ? pendingPayout.amount : 0, settings.currency)}
             </span>
             <span className="text-[11px] font-medium text-amber-600 flex items-center gap-1">
               <Clock className="w-3 h-3" /> In Transit
@@ -128,7 +129,7 @@ export const PayoutsScreen: React.FC = () => {
                   {batch.transactionsCount} tickets
                 </td>
                 <td className="py-3 px-4 font-mono font-bold text-zinc-900">
-                  ${batch.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  {formatMoney(batch.amount, settings.currency)}
                 </td>
                 <td className="py-3 px-4 text-right">
                   <span

@@ -247,7 +247,7 @@ export const AlertsScreen: React.FC = () => {
         </div>
 
         {/* Alerts List */}
-        <div className="divide-y divide-zinc-100">
+        <div className="divide-y divide-[#E6E0D3]">
           {filteredAlerts.length === 0 ? (
             <div className="p-12 text-center flex flex-col items-center justify-center">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
@@ -272,7 +272,7 @@ export const AlertsScreen: React.FC = () => {
               </button>
             </div>
           ) : (
-            filteredAlerts.map((alert) => {
+            filteredAlerts.map((alert, index) => {
               const isCritical = alert.severity === 'critical';
               const percentOfThreshold = Math.min(
                 100,
@@ -282,8 +282,8 @@ export const AlertsScreen: React.FC = () => {
               return (
                 <div
                   key={alert.id}
-                  className={`p-4 sm:p-5 transition-colors ${
-                    isCritical ? 'bg-red-50/20 hover:bg-red-50/40' : 'bg-amber-50/15 hover:bg-amber-50/30'
+                  className={`p-4 sm:p-5 ${
+                    index % 2 === 0 ? 'bg-white' : 'bg-[#F7F4ED]'
                   }`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

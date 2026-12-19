@@ -1,9 +1,10 @@
 import React from 'react';
 import { Activity, Wifi, Cpu, HardDrive, ShieldCheck, Zap } from '../components/icons';
 import { useApp } from '../context/AppContext';
+import { formatMoney } from '../utils/format';
 
 export const LiveMonitorScreen: React.FC = () => {
-  const { orders, drawerAmount, products } = useApp();
+  const { orders, drawerAmount, products, settings } = useApp();
 
   return (
     <div id="live-monitor-screen" className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
@@ -39,7 +40,7 @@ export const LiveMonitorScreen: React.FC = () => {
         <div className="p-4 rounded-xl border border-zinc-200 bg-white space-y-2">
           <span className="text-xs font-medium text-zinc-400 uppercase">Cash Float</span>
           <div className="text-base font-bold text-zinc-900 font-mono">
-            ${drawerAmount.toFixed(2)}
+            {formatMoney(drawerAmount, settings.currency)}
           </div>
           <p className="text-[11px] text-zinc-400">Drawer sensor closed</p>
         </div>
@@ -67,7 +68,7 @@ export const LiveMonitorScreen: React.FC = () => {
                 <span className="text-zinc-400">{o.timestamp}</span>
                 <span className="text-zinc-800 font-bold">{o.orderNumber}</span>
                 <span className="text-zinc-500">
-                  {o.items.length} items • ${o.total.toFixed(2)} ({o.paymentMethod})
+                  {o.items.length} items • {formatMoney(o.total, settings.currency)} ({o.paymentMethod})
                 </span>
               </div>
               <span className="text-[11px] text-zinc-400">Processed by {o.cashier}</span>

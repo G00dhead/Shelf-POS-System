@@ -167,10 +167,10 @@ export const TopBar: React.FC = () => {
             id="end-shift-topbar-btn"
             type="button"
             onClick={() => setIsEndShiftOpen(true)}
-            className="min-h-[42px] px-3.5 py-2 text-[15px] font-semibold text-[#111110] bg-[#F5F1E8] hover:bg-[#EAE3D5] rounded-xl border border-[#DFD9CC] flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+            className="min-h-[42px] px-3.5 py-2 text-[15px] font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl border border-red-700 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             title="End shift and reconcile register cash drawer"
           >
-            <LogOut className="w-4 h-4 text-[#4A463E] shrink-0" />
+            <LogOut className="w-4 h-4 text-white shrink-0" />
             <span className="hidden sm:inline">End Shift</span>
           </button>
 

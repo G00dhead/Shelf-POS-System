@@ -32,61 +32,61 @@ export const MarketplaceScreen: React.FC = () => {
   };
 
   return (
-    <div id="marketplace-screen" className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+    <div id="marketplace-screen" className="flex-1 overflow-y-auto p-6 space-y-8 bg-white">
       {/* Header */}
-      <div>
-        <h2 className="text-lg font-bold text-zinc-900 tracking-tight">Marketplace & App Extensions</h2>
-        <p className="text-xs text-zinc-400 mt-0.5">
+      <div className="text-center max-w-2xl mx-auto">
+        <h2 className="text-xl font-bold text-zinc-900 tracking-tight">Marketplace & App Extensions</h2>
+        <p className="text-sm text-zinc-500 mt-1">
           Connect your supermarket registers to accounting engines, contactless card terminals, and delivery fleets
         </p>
       </div>
 
       {/* Grid of Add-ons */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
         {integrations.map((item) => {
           const Icon = getIcon(item.iconName);
 
           return (
             <div
               key={item.id}
-              className="p-5 rounded-xl border border-zinc-200 bg-white hover:border-zinc-300 transition-all flex flex-col justify-between space-y-4"
+              className="p-6 rounded-2xl border border-zinc-200 bg-white hover:border-[#111110]/40 transition-all flex flex-col items-center text-center justify-between space-y-5"
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-zinc-700">
-                    <Icon className="w-5 h-5 text-[#111110]" />
-                  </div>
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 bg-zinc-100 px-2 py-0.5 rounded">
-                    {item.category}
-                  </span>
+              <div className="flex flex-col items-center space-y-3 w-full">
+                <div className="w-12 h-12 rounded-2xl bg-[#F5F1E8] border border-[#DFD9CC] flex items-center justify-center text-[#111110]">
+                  <Icon className="w-6 h-6 text-[#111110]" />
                 </div>
 
-                <div>
-                  <h3 className="text-sm font-bold text-zinc-900">{item.name}</h3>
-                  <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
+                <span className="text-[11px] uppercase font-bold tracking-wider text-[#5A5449] bg-[#F5F1E8] px-2.5 py-0.5 rounded-md">
+                  {item.category}
+                </span>
+
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-zinc-900 leading-snug">{item.name}</h3>
+                  <p className="text-xs text-zinc-500 leading-relaxed max-w-[260px] mx-auto">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-[11px]">
+              <div className="pt-4 border-t border-zinc-100 w-full flex flex-col items-center gap-3">
+                <div className="flex items-center justify-center gap-1.5 text-xs">
                   <span
                     className={`w-2 h-2 rounded-full ${
-                      item.connected ? 'bg-emerald-500' : 'bg-zinc-300'
+                      item.connected ? 'bg-[#111110]' : 'bg-zinc-300'
                     }`}
                   />
-                  <span className={item.connected ? 'text-zinc-700 font-medium' : 'text-zinc-400'}>
+                  <span className={item.connected ? 'text-[#111110] font-semibold' : 'text-zinc-400 font-medium'}>
                     {item.connected ? 'Active' : 'Offline'}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center justify-center gap-2">
                   {item.connected && (
                     <button
                       onClick={() => setSelectedConfig(item)}
-                      className="p-1.5 text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 rounded-lg transition-colors cursor-pointer"
+                      className="p-2 text-[#5A5449] hover:text-[#111110] hover:bg-[#F5F1E8] rounded-lg transition-colors cursor-pointer"
                       title="Configure Integration"
+                      aria-label={`Configure ${item.name}`}
                     >
                       <Settings className="w-4 h-4" />
                     </button>
@@ -94,10 +94,10 @@ export const MarketplaceScreen: React.FC = () => {
 
                   <button
                     onClick={() => toggleIntegration(item.id)}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                    className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                       item.connected
-                        ? 'bg-zinc-100 hover:bg-red-50 text-zinc-700 hover:text-red-600 border border-zinc-200'
-                        : 'bg-[#111110] hover:bg-[#2A2722] text-white shadow-xs'
+                        ? 'bg-[#F5F1E8] hover:bg-red-50 text-[#111110] hover:text-red-600 border border-[#DFD9CC]'
+                        : 'bg-[#111110] hover:bg-[#2A2722] text-[#F5F1E8] shadow-xs'
                     }`}
                   >
                     {item.connected ? 'Disconnect' : 'Connect'}

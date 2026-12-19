@@ -26,6 +26,7 @@ import { playBarcodeScanBeep, playCashDrawerChime, playScanErrorBeep } from '../
 import { DEFAULT_PRODUCT_IMAGE } from '../mockData';
 import { BarcodeScannerModal } from './BarcodeScannerModal';
 import { QuickSaleModal } from './QuickSaleModal';
+import { ToastStack, useToastStack } from './ToastStack';
 
 const TERMINAL_CATEGORIES: Category[] = [
   'All Products',
@@ -72,7 +73,7 @@ export const StoreModeView: React.FC = () => {
   const [cashTendered, setCashTendered] = useState<string>('');
   const [discountPercent, setDiscountPercent] = useState<number>(0);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ title: string; detail: string; tone?: 'ok' | 'error' } | null>(null);
+  const { toasts, pushToast, dismissToast } = useToastStack({ duration: 2600, maxToasts: 5 });
   const [mobilePane, setMobilePane] = useState<'catalog' | 'ticket'>('catalog');
   const [isHeldDrawerOpen, setIsHeldDrawerOpen] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
@@ -119,10 +120,7 @@ export const StoreModeView: React.FC = () => {
   }, [subtotal, discountPercent, discountAmount, setDiscountAmount]);
 
   const showToast = (title: string, detail: string, tone: 'ok' | 'error' = 'ok') => {
-    setToast({ title, detail, tone });
-    setTimeout(() => {
-      setToast((curr) => (curr?.title === title ? null : curr));
-    }, 2600);
+    pushToast(title, detail, tone);
   };
 
   const executeAdd = (product: Product) => {
@@ -400,24 +398,8 @@ export const StoreModeView: React.FC = () => {
 
       {/* Main Split Terminal Workspace */}
       <div className="flex-1 flex overflow-hidden relative">
-        {/* Toast feedback */}
-        {toast && (
-          <div
-            className={`absolute top-4 left-1/2 -translate-x-1/2 z-40 px-5 py-3 rounded-2xl shadow-2xl border flex items-center gap-3 pointer-events-none ${
-              toast.tone === 'error'
-                ? 'bg-[#111110] text-[#F5F1E8] border-[#6E2C24]'
-                : 'bg-[#111110] text-[#F5F1E8] border-[#38342C]'
-            }`}
-          >
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-[#F5F1E8]" />
-            <div>
-              <div className="text-[15px] font-bold leading-tight">{toast.title}</div>
-              <div className="text-[13px] text-[#C8C0AE] tabular-nums leading-tight mt-0.5">
-                {toast.detail}
-              </div>
-            </div>
-          </div>
-        )}
+        {/* Stacked toast feedback */}
+        <ToastStack toasts={toasts} onDismiss={dismissToast} positionClass="absolute bottom-4 left-1/2 -translate-x-1/2" />
 
         {/* Held Tickets Slide-Over Drawer */}
         {isHeldDrawerOpen && (

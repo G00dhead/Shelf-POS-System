@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { CreditCard, Download, ArrowUpRight, CheckCircle2, Clock, Landmark } from '../components/icons';
 import { useApp } from '../context/AppContext';
+import { ToastStack, useToastStack } from '../components/ToastStack';
 
 export const PayoutsScreen: React.FC = () => {
   const { payouts } = useApp();
-  const [toast, setToast] = useState<string | null>(null);
+  const { toasts, pushToast, dismissToast } = useToastStack({ duration: 3000, maxToasts: 5 });
 
   const totalPaidOut = payouts
     .filter((p) => p.status === 'Paid')
@@ -30,12 +31,12 @@ export const PayoutsScreen: React.FC = () => {
     link.click();
     document.body.removeChild(link);
 
-    setToast('Payout reconciliation report downloaded as CSV');
-    setTimeout(() => setToast(null), 3000);
+    pushToast('CSV Exported', 'Payout reconciliation report downloaded as CSV');
   };
 
   return (
-    <div id="payouts-screen" className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+    <div id="payouts-screen" className="relative flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+      <ToastStack toasts={toasts} onDismiss={dismissToast} positionClass="fixed bottom-4 left-1/2 -translate-x-1/2" />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -54,12 +55,7 @@ export const PayoutsScreen: React.FC = () => {
         </button>
       </div>
 
-      {toast && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          <span>{toast}</span>
-        </div>
-      )}
+
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

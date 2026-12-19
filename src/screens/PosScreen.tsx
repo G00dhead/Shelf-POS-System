@@ -18,6 +18,7 @@ import { playBarcodeScanBeep, playScanErrorBeep } from '../utils/audio';
 import { BarcodeScannerModal } from '../components/BarcodeScannerModal';
 import { BarcodeLabelModal } from '../components/BarcodeView';
 import { QuickSaleModal } from '../components/QuickSaleModal';
+import { ToastStack, useToastStack } from '../components/ToastStack';
 import { DEFAULT_PRODUCT_IMAGE } from '../mockData';
 
 const CATEGORIES: Category[] = [
@@ -52,7 +53,7 @@ export const PosScreen: React.FC = () => {
   const [isCameraModalOpen, setIsCameraModalOpen] = useState(false);
   const [isQuickSaleOpen, setIsQuickSaleOpen] = useState(false);
   const [activeBarcodeTagProduct, setActiveBarcodeTagProduct] = useState<Product | null>(null);
-  const [scanToast, setScanToast] = useState<{ message: string; subtext: string } | null>(null);
+  const { toasts, pushToast, dismissToast } = useToastStack({ duration: 2800, maxToasts: 5 });
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   // Global physical barcode scanner listener (e.g. handheld laser gun)
@@ -166,16 +167,13 @@ export const PosScreen: React.FC = () => {
       return true;
     } else {
       playScanErrorBeep();
-      showScanSuccessToast('Product Not Found', `No item found matching "${clean}"`);
+      showScanSuccessToast('Product Not Found', `No item found matching "${clean}"`, 'error');
       return false;
     }
   };
 
-  const showScanSuccessToast = (message: string, subtext: string) => {
-    setScanToast({ message, subtext });
-    setTimeout(() => {
-      setScanToast((current) => (current?.message === message ? null : current));
-    }, 2800);
+  const showScanSuccessToast = (message: string, subtext: string, tone: 'ok' | 'error' = 'ok') => {
+    pushToast(message, subtext, tone);
   };
 
   const filteredProducts = useMemo(() => {
@@ -229,20 +227,12 @@ export const PosScreen: React.FC = () => {
 
   return (
     <div id="pos-screen" className="flex-1 flex flex-col h-full overflow-hidden bg-white relative">
-      {/* Toast Banner for Scanned Barcodes */}
-      {scanToast && (
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-40 bg-zinc-900 text-white px-4 py-2.5 rounded-xl shadow-xl border border-zinc-700 flex items-center gap-3 animate-in fade-in slide-in-from-top-3 duration-200">
-          <div className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-            <CheckCircle2 className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="text-xs font-bold leading-tight">{scanToast.message}</div>
-            <div className="text-[11px] text-zinc-400 font-mono leading-tight mt-0.5">
-              {scanToast.subtext}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Stacked Toast Notifications for Scanned Barcodes & Added Items */}
+      <ToastStack
+        toasts={toasts}
+        onDismiss={dismissToast}
+        positionClass={`absolute ${totalCartCount > 0 ? 'bottom-24' : 'bottom-4'} lg:bottom-4 left-1/2 -translate-x-1/2`}
+      />
 
       {/* Unified Supermarket Search & Scanner Bar (Single unified input) */}
       <div className="px-4 sm:px-6 py-3 bg-zinc-50/80 border-b border-zinc-200 flex items-center gap-3 shrink-0">
